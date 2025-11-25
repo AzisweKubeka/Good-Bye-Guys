@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goodbye Animation</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(90deg, red, blue);
+    transition: background 2s linear;
+    overflow: hidden;
+  }
+  #text {
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    opacity: 1;
+    transition: opacity 0.8s ease-in-out, font-family 0.5s ease-in-out;
+  }
+  #startBtn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #ffffffaa;
+    color: #000;
+    transition: background-color 0.3s;
+  }
+  #startBtn:hover {
+    background-color: #ffffff;
+  }
+</style>
+</head>
+<body>
+<div id="text"></div>
+<button id="startBtn">Start Animation</button>
+
+<audio id="bgMusic" loop>
+  <source src="SeeYouAgain.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+const names = [
+  "❤ Good Bye : Ma'am Angelique ❤",
+  "❤ Nkazi ❤",
+  "❤ Aphiwe ❤",
+  "❤ Yosi ❤",
+  "❤ Nontuthuko ❤",
+  "❤ Aziswe ❤",
+  "❤ Siphokazi ❤",
+  "❤ Cebo ❤",
+  "❤ Tebogo ❤",
+  "❤ Khethelo ❤",
+  "❤ Rethabile ❤",
+  "❤ Mandisa ❤",
+  "❤ Kagiso ❤",
+  "❤ Jimmy ❤",
+  "❤ Zenande ❤",
+  "❤ Zothile ❤",
+  "❤ Ayabongwa ❤",
+  "❤ Asi ❤",
+  "❤ Warona ❤",
+  "❤ Boitumelo ❤",
+  "❤ Sakho ❤",
+  "❤ Khensani ❤",
+  "❤ Babongiwe ❤",
+  "❤ Ma'am Lindo ❤"
+];
+
+const fonts = ["Arial", "Verdana", "Georgia", "Courier New", "Impact", "Times New Roman", "Trebuchet MS", "Comic Sans MS"];
+
+function randomColour() {
+  return `rgb(${Math.floor(Math.random()*256)}, ${Math.floor(Math.random()*256)}, ${Math.floor(Math.random()*256)})`;
+}
+
+let index = 0;
+const text = document.getElementById("text");
+const bgMusic = document.getElementById("bgMusic");
+
+function showNextName() {
+  text.style.opacity = 0;
+  setTimeout(() => {
+    text.textContent = names[index];
+    text.style.fontFamily = fonts[Math.floor(Math.random() * fonts.length)];
+    const color1 = randomColour();
+    const color2 = randomColour();
+    document.body.style.background = `linear-gradient(90deg, ${color1}, ${color2})`;
+    text.style.opacity = 1;
+  }, 500);
+}
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  bgMusic.play();
+  document.getElementById("startBtn").style.display = "none";
+
+  index = 0;
+  showNextName();
+  const interval = setInterval(() => {
+    index++;
+    if(index < names.length) {
+      showNextName();
+    } else {
+      clearInterval(interval);
+      showFinalMessages();
+    }
+  }, 2000);
+
+  function showFinalMessages() {
+    // Show "Here is my Message:" for 3 seconds
+    text.style.opacity = 0;
+    setTimeout(() => {
+      text.textContent = "Here is my Message:";
+      text.style.opacity = 1;
+    }, 500);
+
+    setTimeout(() => {
+      text.style.opacity = 0;
+    }, 3500);
+
+    // Show final advice message
+    setTimeout(() => {
+      text.textContent = "Choose wise decisions because your future is in your hands";
+      text.style.opacity = 1;
+    }, 4000);
+
+    setTimeout(() => {
+      text.style.opacity = 0;
+    }, 7000);
+
+    // Show applause at the end
+    setTimeout(() => {
+      text.textContent = "👏 Give the creator a round of applause! 👏";
+      text.style.opacity = 1;
+    }, 7500);
+  }
+});
+</script>
+</body>
+</html>
